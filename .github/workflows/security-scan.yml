@@ -1,0 +1,20 @@
+
+
+
+name: First DevSecOps Pipeline
+
+on: [push]
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Download Code
+        uses: actions/checkout@v4
+
+      - name: 2. Run Trivy Vulnerability Scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'table'
