@@ -2,11 +2,9 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# تحديث النظام وتنظيف الكاش
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get upgrade -y && apt-get purge -y python3-setuptools || true && rm -rf /var/lib/apt/lists/*
 
-# ترقية أدوات بايثون الأساسية وتنظيف أي بقايا قديمة
-RUN python3 -m pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" "wheel>=0.46.2" "jaraco.context>=6.1.0"
+RUN python3 -m pip install --no-cache-dir --break-system-packages --upgrade pip "setuptools>=78.3.8" "wheel>=0.46.2" "jaraco.context>=6.1.0"
 
 COPY requirements.txt .
 RUN python3 -m pip install --no-cache-dir -r requirements.txt
