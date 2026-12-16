@@ -17,9 +17,9 @@ RUN python3 -m pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
 
-RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
-USER appuser
-
+RUN id -u 1000 >/dev/null 2>&1 || useradd -m -u 1000 appuser && \
+    (id -u appuser >/dev/null 2>&1 || useradd -m appuser) && \
+    chown -R appuser:appuser /app
 EXPOSE 5000
 
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
