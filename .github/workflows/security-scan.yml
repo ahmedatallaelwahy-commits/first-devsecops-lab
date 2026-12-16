@@ -1,20 +1,42 @@
+name: DevSecOps Security Pipeline
 
-
-
-name: First DevSecOps Pipeline
-
-on: [push]
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
 
 jobs:
-  security-check:
+  security-scan:
     runs-on: ubuntu-latest
+
     steps:
-      - name: 1. Download Code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: 2. Run Trivy Vulnerability Scanner
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies and Bandit
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install bandit
+
+      - name: Run Bandit SAST scan
+        run: bandit -r app.py -ll -ii
+
+      - name: Build Docker image
+        run: docker build -t devsecops-flask-lab:1.0 .
+
+      - name: Run Trivy image vulnerability scan
         uses: aquasecurity/trivy-action@master
         with:
-          scan-type: 'fs'
-          scan-ref: '.'
-          format: 'table'
+          image-ref: "devsecops-flask-lab:1.0"
+          format: "table"
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: "os,library"
+          severity: "CRITICAL,HIGH"
