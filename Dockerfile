@@ -13,7 +13,8 @@ RUN apt-get update && apt-get upgrade -y && apt-get purge -y python3-setuptools 
 RUN python3 -m pip install --no-cache-dir --break-system-packages --upgrade pip "setuptools>=78.3.8" "wheel>=0.46.2" "jaraco.context>=6.1.0"
 
 COPY requirements.txt .
-RUN python3 -m pip install --no-cache-dir -r requirements.txt
+RUN python3 -m pip install --no-cache-dir --break-system-packages -r requirements.txt && \
+    python3 -m pip install --no-cache-dir --break-system-packages --force-reinstall --no-deps "setuptools>=78.1.1"
 
 COPY app.py .
 
