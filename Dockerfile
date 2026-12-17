@@ -29,8 +29,8 @@ RUN python3 -m pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
 
-RUN useradd --system --create-home --shell /bin/false appuser && chown -R appuser:appuser /app
-
+RUN useradd -M -r -s /bin/false flaskuser && chown -R flaskuser:flaskuser /app
+USER flaskuser
 EXPOSE 5000
 
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
