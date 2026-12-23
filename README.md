@@ -134,7 +134,7 @@ The GitHub Actions workflow (`.github/workflows/security-scan.yml`) runs on ever
 
 - **Trivy Container Scan:** Passed with 0 HIGH/CRITICAL vulnerabilities.
 
-- **Pipeline Status:** 🟢 **SUCCESS (All checks passed in 1m 1s)
+- **Pipeline Status:** 🟢 SUCCESS (All checks passed in 1m 1s)
 
 
 ## Pipeline Execution Result
