@@ -130,8 +130,12 @@ The GitHub Actions workflow (`.github/workflows/security-scan.yml`) runs on ever
 
 ## 📈 Results & Verification
 
-- **Bandit SAST:** 0 vulnerabilities detected.
+- *Bandit SAST:* 0 vulnerabilities detected.
 
 - **Trivy Container Scan:** Passed with 0 HIGH/CRITICAL vulnerabilities.
 
 - **Pipeline Status:** 🟢 SUCCESS (All checks passed in 1m 1s)
+
+
+## Pipeline Execution Result
+![DevSecOps Security Pipeline Success](docs/pipeline-success.png)
