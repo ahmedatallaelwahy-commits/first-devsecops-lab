@@ -139,4 +139,4 @@ The GitHub Actions workflow (`.github/workflows/security-scan.yml`) runs on ever
 
 ## Pipeline Execution Result
 
-[![DevSecOps Security Pipeline Success](docs/pipeline-success.png)](docs/pipeline-success.png)
+[![DevSecOps Security Pipeline Success](docs/Complete%20job%C2%B7%20pipeline-success.png)](docs/Complete%20job%C2%B7%20pipeline-success.png)
